@@ -1,0 +1,31 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#121212;color:#fff;}
+header{background:#da6262;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;}
+.logo{font-size:24px;font-weight:700;color:#f7a700;}
+nav a{color:#fff;margin-left:25px;text-decoration:none;transition:0.3s;}
+nav a:hover{color:#f7a700;}
+.hero{text-align:center;padding:70px 20px;background:linear-gradient(to bottom right,#c32020,#711313);}
+.hero-image{width:250px;height:250px;border-radius:50%;border:6px solid #f7a700;background:url('images/bg.avif')center/cover;margin:0 auto 25px;}
+.hero h1{font-size:42px;color:#f7a700;margin-bottom:10px;}
+.hero p{max-width:600px;margin:0 auto 30px;color:#ddd;line-height:1.6;}
+.btn-primary{background:#f7a700;color:#000;font-weight:600;padding:12px 30px;border:none;border-radius:30px;cursor:pointer;transition:.3s;}
+.btn-primary:hover{background:#ffbb33;transform:scale(1.05);}
+.section-title{text-align:center;color:#f7a700;margin:40px 0 20px;font-size:32px;}
+.menu-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;}
+.menu-item{background:#1a1a1a;padding:20px;border-radius:15px;max-width:300px;text-align:center;transition:0.3s;}
+.menu-item:hover{transform:translateY(-5px);box-shadow:0 0 20px rgba(247,167,0,0.5);}
+.menu-item img{width:100%;height:200px;object-fit:cover;border-radius:10px;margin-bottom:10px;}
+.menu-item h3{color:#f7a700;margin-bottom:8px;}
+.contact form{max-width:500px;margin:0 auto;text-align:center;}
+.contact input,.contact textarea{width:100%;padding:12px;margin:10px 0;border-radius:6px;border:none;}
+.testimonial-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:30px;}
+.testimonial-box{background:#1a1a1a;padding:20px;border-radius:10px;max-width:300px;}
+footer{background:#111;color:#aaa;text-align:center;padding:25px;margin-top:40px;}
+.gallery{text-align:center;padding:60px 20px;}
+.gallery img{width:80%;max-width:600px;border-radius:15px;margin-bottom:20px;}
+@media(max-width:768px){
+  header{flex-direction:column;}
+  nav a{margin:10px;}
+  .menu-item{max-width:90%;}
+  .hero h1{font-size:30px;}
+}

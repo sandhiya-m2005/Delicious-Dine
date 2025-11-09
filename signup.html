@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up | Delicious Dine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    body {
+      background:#121212;
+      color:#fff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      background-image:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url('bg.avif');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .signup-card {
+      background:#1e1e1e;
+      padding:40px 34px;
+      border-radius:16px;
+      box-shadow:0 6px 20px rgba(0,0,0,.6);
+      width:100%;
+      max-width:400px;
+    }
+
+    h1 {
+      text-align:center;
+      color:#f7a700;
+      margin-bottom:24px;
+      font-size:28px;
+    }
+
+    form { display:flex; flex-direction:column; }
+
+    label { font-size:14px; margin:8px 0 4px; color:#ccc; }
+
+    input {
+      padding:12px;
+      border-radius:8px;
+      border:none;
+      background:#2a2a2a;
+      color:#fff;
+      margin-bottom:14px;
+      transition:.25s;
+    }
+    input:focus { outline:2px solid #f7a700; }
+
+    button {
+      background:#f7a700;
+      color:#000;
+      border:none;
+      border-radius:30px;
+      padding:12px;
+      font-weight:600;
+      font-size:15px;
+      cursor:pointer;
+      margin-top:8px;
+      transition:.25s;
+    }
+    button:hover { background:#ffbb33; }
+
+    .alt-links {
+      text-align:center;
+      margin-top:16px;
+      font-size:14px;
+    }
+    .alt-links a { color:#f7a700; text-decoration:none; }
+    .alt-links a:hover { text-decoration:underline; }
+
+    @media(max-width:480px){
+      .signup-card { padding:30px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-card">
+    <h1>Sign Up</h1>
+    <form onsubmit="event.preventDefault(); alert('Account created successfully!');">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Create a password" required>
+
+      <label for="confirm">Confirm Password</label>
+      <input type="password" id="confirm" name="confirm" placeholder="Re-enter your password" required>
+
+      <button type="submit">Create Account</button>
+    </form>
+    <div class="alt-links">
+      <p>Already have an account? <a href="login.html">Log In</a></p>
+      <p><a href="index.html">← Back to Home</a></p>
+    </div>
+  </div>
+</body>
+</html>

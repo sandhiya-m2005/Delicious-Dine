@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delicious Dine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #c32020;
+      color: white;
+      padding: 20px;
+    }
+
+    h2, h3 {
+      text-align: center;
+      color: #f7a700;
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #ccc;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .flex-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin: 20px 0 50px 0;
+    }
+
+    .flex-item {
+      background-color: #2a2a2a;
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+
+    .flex-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .flex-item img {
+      border-radius: 10px;
+      width: 100%;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .flex-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      h2 {
+        font-size: 28px;
+      }
+
+      h3 {
+        font-size: 22px;
+      }
+    }
+    * {
+      margin: 0; padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #121212;
+      color: rgb(23, 21, 21);
+    }
+
+    header {
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #da6262;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #f7a700;
+    }
+
+    nav a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: #0c0b0b;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #f7a700;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero-image {
+      background: url('bg.avif') no-repeat center;
+      background-size: cover;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 6px solid #f7a700;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #f7a700;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    p {
+      color: #ccc;
+      max-width: 600px;
+      margin: 0 auto 30px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .order-btn {
+      padding: 12px 30px;
+      background: #f7a700;
+      color: #000;
+      font-weight: 600;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .order-btn:hover {
+      background: #ffbb33;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 32px;
+      }
+
+      .hero-image {
+        width: 220px;
+        height: 220px;
+      }
+
+      nav a {
+        margin-left: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">🍽️ DELICIOUS DINE</div>
+    <nav>
+      <a href="#Home">Home</a>
+      <a href="#Menu">Menu</a>
+      <a href="#About Us">About Us</a>
+      <a href="#Contacts">Contacts</a>
+      <a href="#Sign Up">Sign Up</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+  <div class="hero-image"></div>
+  <h1 id="Home">DELICIOUS</h1>
+  <h2>FOOD MENU</h2>
+  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut blandit condimentum ligula vitae convallis.</p>
+  <a href="form.html" class="order-btn">Order Now</a>
+</section>
+
+   
+
+  <h2 id="menu">MENU</h2>
+
+  <!-- STARTERS -->
+  <h3>STARTERS</h3>
+  <div class="flex-container">
+    <div class="flex-item">
+      <img src="panner.png" alt="Paneer Tikka">
+      <h3>PANEER TIKKA</h3>
+      <p>Paneer Tikka is a popular Indian dish made with paneer cubes. The paneer is mixed with spices and grilled with vegetables. It tastes smoky and spicy.</p>
+    </div>
+
+    <div class="flex-item">
+      <img src="cp.jpg" alt="Chicken Lollipop">
+      <h3>CHICKEN LOLLIPOP</h3>
+      <p>Chicken Lollipop is a tasty snack made from chicken wings. It is marinated with spices, deep-fried, and served hot with sauce. Crispy outside, juicy inside.</p>
+    </div>
+
+    <div class="flex-item">
+      <img src="veg.jpg" alt="Veg Roll">
+      <h3>VEG ROLL</h3>
+      <p>Veg Roll is a delicious wrap filled with cooked vegetables and spices. It is rolled in a soft roti or paratha and served with ketchup or chutney.</p>
+    </div>
+  </div>
+
+  <!-- MAIN COURSE -->
+  <h3>MAIN COURSE</h3>
+  <div class="flex-container">
+    <div class="flex-item">
+      <img src="rice.png" alt="Butter Chicken">
+      <h3>BUTTER CHICKEN</h3>
+      <p>A creamy and flavorful chicken curry made with a rich tomato and butter-based gravy. Marinated chicken is grilled and simmered in the sauce.</p>
+    </div>
+
+    <div class="flex-item">
+      <img src="css.webp" alt="Jeera Rice">
+      <h3>JEERA RICE</h3>
+      <p>Jeera Rice is a simple yet aromatic rice dish made with cumin seeds. It is light, fluffy, and pairs perfectly with curries and dals.</p>
+    </div>
+
+    <div class="flex-item">
+      <img src="cvv.jpg" alt="Chicken Biryani">
+      <h3>CHICKEN BIRYANI</h3>
+      <p>Chicken Biryani is a flavorful rice dish layered with spiced chicken, basmati rice, and fried onions. Slow-cooked to blend all rich flavors, served with raita.</p>
+    </div>
+  </div>
+
+  <!-- BEVERAGES -->
+  <h3>BEVERAGES</h3>
+  <div class="flex-container">
+    <div class="flex-item">
+      <img src="lm.jpg" alt="Lemon Soda">
+      <h3>LEMON SODA</h3>
+      <p>Lemon Soda is a fizzy drink made with lemon juice, soda water, and a bit of sugar or salt. It’s refreshing and perfect for hot weather.</p>
+    </div>
+
+    <div class="flex-item">
+      <img src="mg.jpg" alt="Mango Lassi">
+      <h3>MANGO LASSI</h3>
+      <p>A sweet and creamy drink made from ripe mangoes, yogurt, and sugar. Smooth, tasty, and refreshing.</p>
+    </div>
+
+    <div class="flex-item">
+      <img src="cof.jpg" alt="Cold Coffee">
+      <h3>COLD COFFEE</h3>
+      <p>Cold Coffee is made with coffee, milk, sugar, and ice. Blended smooth, often topped with ice cream or chocolate syrup. Perfect for coffee lovers.</p>
+    </div>
+  </div>
+
+  <!-- DESSERTS -->
+  <h3>DESSERTS</h3>
+  <div class="flex-container">
+    <div class="flex-item">
+      <img src="gbb.jpeg" alt="Gulab Jamun">
+      <h3>GULAB JAMUN</h3>
+      <p>A traditional Indian sweet made from milk solids, deep-fried and soaked in sugar syrup. Soft, sweet, and melts in the mouth.</p>
+    </div>
+
+    <div class="flex-item">
+      <img src="ck.jpeg" alt="Chocolate Cake">
+      <h3>CHOCOLATE CAKE</h3>
+      <p>A rich and moist dessert made with cocoa or melted chocolate. Loved for its deep flavor and topped with chocolate frosting.</p>
+    </div>
+
+    <div class="flex-item">
+      <img src="ras.jpg" alt="Rasgulla">
+      <h3>RASGULLA</h3>
+      <p>A soft and spongy dessert made from chenna balls cooked in sugar syrup. Juicy, sweet, and served chilled.</p>
+    </div>
+  </div>
+
+
+
+
+
+<!-- Gallery Section -->
+<section style="padding: 60px 20px; text-align: center;">
+  <h2 style="color: #f7a700;">Gallery</h2>
+  <img id="galleryImage" src="https://source.unsplash.com/600x400/?food1" alt="Food Gallery" style="width: 80%; max-width: 600px; border-radius: 15px; margin-top: 20px;">
+  <br><br>
+  <button onclick="nextImage()" class="order-btn">Next Image</button>
+</section>
+
+<!-- About Section -->
+<section style="padding: 60px 20px; background-color: #2a2a2a; text-align: center;">
+  <h2 style="color: #f7a700;" id="About Us">About Us</h2>
+  <p style="color: #ccc; max-width: 700px; margin: 0 auto;">
+    We are passionate about delivering the most delicious food experiences. From the heart of our kitchen to your table, we bring bold flavors, fresh ingredients, and a touch of love in every dish.
+  </p>
+</section>
+
+<!-- Testimonials -->
+<section style="padding: 60px 20px; text-align: center;">
+  <h2 style="color: #f7a700;">What People Say</h2>
+  <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; margin-top: 30px;">
+    <div style="background: #1a1a1a; padding: 20px; border-radius: 10px; max-width: 300px;">
+      <p style="color: #ccc;">"Absolutely mouthwatering dishes! I can't wait to order again!"</p>
+      <h4 style="color: #fff;">- Anjali M.</h4>
+    </div>
+    <div style="background: #1a1a1a; padding: 20px; border-radius: 10px; max-width: 300px;">
+      <p style="color: #ccc;">"The presentation, taste, and service were all top-notch!"</p>
+      <h4 style="color: #fff;">- Rohan P.</h4>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section style="padding: 60px 20px; background-color: #2a2a2a; text-align: center;">
+  <h2 style="color: #f7a700;"id="Contacts">Contact Us</h2>
+  <form onsubmit="event.preventDefault(); alert('Message sent!')" style="max-width: 500px; margin: 20px auto;">
+    <input type="text" placeholder="Your Name" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 6px; border: none;">
+    <input type="email" placeholder="Your Email" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 6px; border: none;">
+    <textarea rows="5" placeholder="Your Message" required style="width: 100%; padding: 12px; margin: 10px 0; border-radius: 6px; border: none;"></textarea>
+    <button type="submit" class="order-btn">Send Message</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer style="background: #1a1a1a; color: #ccc; text-align: center; padding: 30px 20px;">
+  <p>&copy; 2025 Delicious Dine. All rights reserved.</p>
+  <div style="margin-top: 10px;">
+    <a href="#" style="color: #f7a700; margin: 0 10px;">Instagram</a> |
+    <a href="#" style="color: #f7a700; margin: 0 10px;">Facebook</a> |
+    <a href="#" style="color: #f7a700; margin: 0 10px;">Twitter</a>
+  </div>
+</footer>
+
+<!-- Gallery Script -->
+<script>
+  const galleryImages = [
+    "im.jpg",
+    "ig.jpg",
+    "tf.jpg",
+    "fo.jpg"
+  ];
+  let currentImage = 0;
+
+  function nextImage() {
+    currentImage = (currentImage + 1) % galleryImages.length;
+    document.getElementById("galleryImage").src = galleryImages[currentImage];
+  }
+</script>
+
+</body>
+</html>

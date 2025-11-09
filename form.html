@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Place Your Order</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f8ff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: rgb(204, 26, 94);
+      font-family: 'Trebuchet MS';
+    }
+
+    form {
+      max-width: 700px;
+      margin: auto;
+      background-color: #fff8dc;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    input[type="text"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    fieldset {
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    legend {
+      font-weight: bold;
+    }
+
+    .starters { background-color: #ffe4e1; color: #c0392b; }
+    .main { background-color: #e0ffff; color: #2980b9; }
+    .beverages { background-color: #f0fff0; color: #27ae60; }
+    .desserts { background-color: #fff0f5; color: #9b59b6; }
+
+    input[type="submit"] {
+      background-color: crimson;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      form {
+        padding: 15px;
+      }
+
+      input[type="submit"] {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h2> Place Your Order</h2>
+
+  <form id="orderForm" onsubmit="return confirmOrder(event)">
+
+    <!-- Name and Phone -->
+    <label for="name" style="color:darkblue;"><strong>Name:</strong></label><br>
+    <input type="text" id="name" name="name" required><br>
+
+    <label for="phone" style="color:darkblue;"><strong>Phone Number:</strong></label><br>
+    <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" title="Enter 10-digit number"><br>
+
+    <!-- Starters -->
+    <fieldset class="starters">
+      <legend>Starters</legend>
+      <label><input type="checkbox" name="starters" value="Paneer Tikka"> Paneer Tikka</label><br>
+      <label><input type="checkbox" name="starters" value="Chicken Lollipop"> Chicken Lollipop</label><br>
+      <label><input type="checkbox" name="starters" value="Veg Roll"> Veg Roll</label>
+    </fieldset>
+
+    <!-- Main Course -->
+    <fieldset class="main">
+      <legend>Main Course</legend>
+      <label><input type="checkbox" name="main" value="Butter Chicken"> Butter Chicken</label><br>
+      <label><input type="checkbox" name="main" value="Jeera Rice"> Jeera Rice</label><br>
+      <label><input type="checkbox" name="main" value="Chicken Biryani"> Chicken Biryani</label>
+    </fieldset>
+
+    <!-- Beverages -->
+    <fieldset class="beverages">
+      <legend>Beverages</legend>
+      <label><input type="checkbox" name="beverages" value="Lemon Soda"> Lemon Soda</label><br>
+      <label><input type="checkbox" name="beverages" value="Mango Lassi"> Mango Lassi</label><br>
+      <label><input type="checkbox" name="beverages" value="Cold Coffee"> Cold Coffee</label>
+    </fieldset>
+
+    <!-- Desserts -->
+    <fieldset class="desserts">
+      <legend>Desserts</legend>
+      <label><input type="checkbox" name="desserts" value="Gulab Jamun"> Gulab Jamun</label><br>
+      <label><input type="checkbox" name="desserts" value="Cake"> Cake</label><br>
+      <label><input type="checkbox" name="desserts" value="Rasgulla"> Rasgulla</label>
+    </fieldset>
+
+    <!-- Payment -->
+    <label style="color:#6a1b9a;"><strong>Payment Method:</strong></label><br>
+    <input type="radio" id="cod" name="payment" value="Cash on Delivery" checked>
+    <label for="cod">Cash on Delivery</label><br>
+    <input type="radio" id="online" name="payment" value="Online Payment">
+    <label for="online">Online Payment</label><br><br>
+
+    <!-- Submit -->
+    <input type="submit" value=" Place Order">
+
+  </form>
+
+  <script>
+    function confirmOrder(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (name === "" || phone === "") {
+        alert("Please fill in all required fields.");
+        return false;
+      }
+
+      if (!/^\d{10}$/.test(phone)) {
+        alert("Please enter a valid 10-digit phone number.");
+        return false;
+      }
+
+      if (confirm("Do you want to confirm your order?")) {
+        // Replace form with confirmation message
+        document.getElementById("orderForm").innerHTML = `
+          <h2 style="color: green; text-align: center;"> <i class="fa-solid fa-check"></i>Order Confirmed Successfully!</h2>
+          <p style="text-align:center;">Thank you, <strong>${name}</strong>! We will contact you at <strong>${phone}</strong> shortly.</p>
+          <p style="text-align:center;">Have a great day! </p>
+        `;
+      }
+
+      return false;
+    }
+  </script>
+
+</body>
+</html>

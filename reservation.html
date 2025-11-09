@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Table | Delicious Dine</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🍽️ Delicious Dine</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="order.html">Order Online</a>
+    <a href="reservation.html">Book a Table</a>
+  </nav>
+</header>
+
+<section class="contact">
+  <h2 class="section-title">Reserve a Table</h2>
+  <form onsubmit="event.preventDefault(); alert('Your table has been booked!');">
+    <input type="text" placeholder="Full Name" required>
+    <input type="email" placeholder="Email Address" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <input type="date" required>
+    <input type="time" required>
+    <input type="number" placeholder="Number of Guests" min="1" required>
+    <button type="submit" class="btn-primary">Reserve Now</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2025 Delicious Dine. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

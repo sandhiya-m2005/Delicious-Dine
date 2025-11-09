@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Delicious Dine</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* RESET */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background-color: #121212; color: #fff; line-height: 1.6; }
+
+    /* HEADER */
+    header {
+      background-color: #c32020;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo { font-size: 22px; font-weight: 700; color: #f7a700; }
+    nav a { margin-left: 18px; text-decoration: none; color: #fff; font-weight: 500; transition: .25s; }
+    nav a:hover { color: #f7a700; }
+
+    /* HERO */
+    .hero { display:flex; flex-direction:column; align-items:center; text-align:center; padding:64px 20px; }
+    .hero-image {
+      width: 240px; height: 240px; border-radius: 50%;
+      border:6px solid #f7a700;
+      background: url('bg.avif') center/cover no-repeat;
+      margin-bottom: 28px;
+      flex: 0 0 auto;
+    }
+    h1 { font-size: 44px; color:#f7a700; margin-bottom:8px; }
+    h2.hero-sub { font-size: 20px; margin-bottom:18px; color:#fff; }
+    p.lead { color:#ccc; max-width:680px; margin: 0 auto 20px; }
+
+    .order-btn {
+      padding: 12px 26px; background:#f7a700; color:#000; border-radius:30px; border:none; font-weight:600; cursor:pointer;
+    }
+    .order-btn:hover { background:#ffbb33; }
+
+    section h2.section-title { text-align:center; color:#f7a700; margin:48px 0 24px; }
+
+    /* GRID / CARDS */
+    .flex-container {
+      display:flex; flex-wrap:wrap; justify-content:center; gap:26px; margin:12px 20px 60px;
+    }
+
+    .flex-item {
+      background:#1e1e1e; border-radius:12px; padding:14px; max-width: 340px; width:100%;
+      text-align:center; box-shadow:0 6px 18px rgba(0,0,0,0.5); transition:transform .25s;
+      display:flex; flex-direction:column;
+    }
+    .flex-item:hover { transform: translateY(-6px); }
+
+    /* FIX: unified image box + object-fit */
+    .flex-item .img-wrap {
+      width:100%;
+      height:220px;                /* fixed height for consistent cards */
+      border-radius:10px;
+      overflow:hidden;             /* ensure cover cropping */
+      flex:0 0 auto;
+      margin-bottom:14px;
+      background: #2a2a2a;         /* fallback bg while image loads */
+      display:block;
+    }
+    .flex-item img {
+      width:100%;
+      height:100%;
+      object-fit:cover;            /* important: preserves aspect, crops to fill */
+      display:block;
+    }
+
+    .flex-item h3 { color:#f7a700; margin-bottom:8px; font-size:18px; }
+    .flex-item p { color:#ccc; font-size:14px; margin-bottom:12px; flex:1 1 auto; }
+
+    /* GALLERY: constrained height + object-fit */
+    .gallery { text-align:center; padding:48px 20px; }
+    #galleryImage {
+      width:80%; max-width:720px; height:420px; border-radius:12px; object-fit:cover; display:block; margin:16px auto 10px;
+      background:#222; box-shadow:0 6px 18px rgba(0,0,0,0.5);
+    }
+
+    /* ABOUT / TESTIMONIALS / CONTACT */
+    .about { padding:44px 20px; background:#2a2a2a; text-align:center; }
+    .about p { max-width:720px; margin: 0 auto; color:#ccc; }
+
+    .testimonials { padding:44px 20px; text-align:center; }
+    .testimonial-row { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+    .testimonial-box { background:#1a1a1a; padding:18px; border-radius:10px; max-width:320px; color:#ccc; }
+
+    .contact { padding:44px 20px; background:#2a2a2a; text-align:center; }
+    .contact form { max-width:520px; margin:12px auto; }
+    .contact input, .contact textarea { width:100%; padding:12px; margin:8px 0; border-radius:8px; border:none; outline:none; }
+
+    footer { background:#111; color:#ccc; text-align:center; padding:28px 18px; }
+    footer a { color:#f7a700; text-decoration:none; margin:0 8px; }
+    footer a:hover { text-decoration:underline; }
+
+    /* small devices */
+    @media (max-width:768px){
+      .hero-image { width:180px; height:180px; }
+      #galleryImage { height:300px; }
+      .flex-item .img-wrap { height:200px; }
+      h1 { font-size:32px; }
+    }
+
+    /* utility placeholder - useful if image missing */
+    .img-placeholder { display:flex; align-items:center; justify-content:center; color:#aaa; font-size:14px; background:#232323; height:100%; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🍽️ DELICIOUS DINE</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about-us">About</a>
+      <a href="#contact">Contact</a>
+       <a href="reservation.html">Reservation</a>
+      <a href="signup.html">Sign up</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-image" aria-hidden="true"></div>
+      <h1>DELICIOUS</h1>
+      <h2 class="hero-sub">FOOD MENU</h2>
+      <p class="lead">Experience authentic flavors made with fresh ingredients and a touch of love. Your taste buds deserve it!</p>
+      <a class="order-btn" href="form.html">Order Now</a>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu">
+      <h2 class="section-title">MENU</h2>
+
+      <h3 style="text-align:center;color:#f7a700;margin-bottom:12px;">Starters</h3>
+      <div class="flex-container">
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="panner.png" alt="Paneer Tikka">
+          </div>
+          <h3>Paneer Tikka</h3>
+          <p>Smoky, spicy grilled paneer marinated in flavorful spices and served with fresh vegetables.</p>
+        </div>
+
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="cp.jpg" alt="Chicken Lollipop">
+          </div>
+          <h3>Chicken Lollipop</h3>
+          <p>Crispy outside, juicy inside — marinated chicken wings deep-fried and served hot with sauce.</p>
+        </div>
+
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="veg.jpg" alt="Veg Roll">
+          </div>
+          <h3>Veg Roll</h3>
+          <p>Soft roti rolls filled with seasoned vegetables and served with chutney or ketchup.</p>
+        </div>
+      </div>
+
+      <h3 style="text-align:center;color:#f7a700;margin-bottom:12px;">Main Course</h3>
+      <div class="flex-container">
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="rice.png" alt="Butter Chicken">
+          </div>
+          <h3>Butter Chicken</h3>
+          <p>Creamy and flavorful chicken curry in a rich tomato and butter-based gravy.</p>
+        </div>
+
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="css.webp" alt="Jeera Rice">
+          </div>
+          <h3>Jeera Rice</h3>
+          <p>Light, aromatic rice cooked with cumin seeds — perfect with curries or dals.</p>
+        </div>
+
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="cvv.jpg" alt="Chicken Biryani">
+          </div>
+          <h3>Chicken Biryani</h3>
+          <p>Layered rice with spiced chicken and caramelized onions, slow-cooked to perfection.</p>
+        </div>
+      </div>
+
+      <h3 style="text-align:center;color:#f7a700;margin-bottom:12px;">Beverages</h3>
+      <div class="flex-container">
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="lm.jpg" alt="Lemon Soda">
+          </div>
+          <h3>Lemon Soda</h3>
+          <p>Refreshing fizzy lemon drink with sugar or salt — perfect for a hot day.</p>
+        </div>
+
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="mg.jpg" alt="Mango Lassi">
+          </div>
+          <h3>Mango Lassi</h3>
+          <p>Sweet and creamy drink made from ripe mangoes, yogurt, and sugar.</p>
+        </div>
+
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="cof.jpg" alt="Cold Coffee">
+          </div>
+          <h3>Cold Coffee</h3>
+          <p>Chilled blend of coffee, milk, and sugar topped with ice cream or chocolate syrup.</p>
+        </div>
+      </div>
+
+      <h3 style="text-align:center;color:#f7a700;margin-bottom:12px;">Desserts</h3>
+      <div class="flex-container">
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="gbb.jpeg" alt="Gulab Jamun">
+          </div>
+          <h3>Gulab Jamun</h3>
+          <p>Soft and syrupy Indian sweet made from milk solids, deep-fried and soaked in sugar syrup.</p>
+        </div>
+
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="ck.jpeg" alt="Chocolate Cake">
+          </div>
+          <h3>Chocolate Cake</h3>
+          <p>Rich and moist cake made with cocoa, layered with smooth chocolate frosting.</p>
+        </div>
+
+        <div class="flex-item">
+          <div class="img-wrap">
+            <img src="ras.jpg" alt="Rasgulla">
+          </div>
+          <h3>Rasgulla</h3>
+          <p>Spongy dessert balls made from chenna, soaked in light sugar syrup and served chilled.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery">
+      <h2 class="section-title">Gallery</h2>
+      <img id="galleryImage" src="im.jpg" alt="Food Gallery">
+      <br>
+      <button class="order-btn" onclick="nextImage()">Next Image</button>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about-us">
+      <h2 class="section-title">About Us</h2>
+      <p>We are passionate about delivering delicious food experiences. From the heart of our kitchen to your table, we bring bold flavors, fresh ingredients, and a touch of love in every dish.</p>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+      <h2 class="section-title">What People Say</h2>
+      <div class="testimonial-row">
+        <div class="testimonial-box">
+          <p>"Absolutely mouthwatering dishes! I can't wait to order again!"</p>
+          <h4 style="color:#fff;margin-top:8px;">- Anjali M.</h4>
+        </div>
+        <div class="testimonial-box">
+          <p>"The presentation, taste, and service were all top-notch!"</p>
+          <h4 style="color:#fff;margin-top:8px;">- Rohan P.</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+      <h2 class="section-title">Contact Us</h2>
+      <form onsubmit="event.preventDefault(); alert('Message sent!')">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <br>
+        <button class="order-btn" type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Delicious Dine. All rights reserved.</p>
+    <div style="margin-top:10px;">
+      <a href="#">Instagram</a> |
+      <a href="#">Facebook</a> |
+      <a href="#">Twitter</a>
+    </div>
+  </footer>
+
+  <script>
+    const galleryImages = ["im.jpg", "ig.jpg", "tf.jpg", "fo.jpg"];
+    let currentImage = 0;
+
+    function nextImage() {
+      currentImage = (currentImage + 1) % galleryImages.length;
+      const img = document.getElementById('galleryImage');
+      img.src = galleryImages[currentImage];
+    }
+
+    // Optional: if an image fails to load, show a placeholder background
+    document.querySelectorAll('img').forEach(img => {
+      img.addEventListener('error', () => {
+        // replace broken image with a small inline SVG placeholder to avoid 404 look
+        img.outerHTML = '<div class="img-placeholder">Image not available</div>';
+      });
+    });
+  </script>
+</body>
+</html>

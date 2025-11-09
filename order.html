@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Online | Delicious Dine</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">🍽️ Delicious Dine</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="order.html">Order Online</a>
+    <a href="reservation.html">Book a Table</a>
+  </nav>
+</header>
+
+<section class="contact">
+  <h2 class="section-title">Order Your Food</h2>
+  <form id="orderForm" onsubmit="placeOrder(event)">
+    <input type="text" id="name" placeholder="Full Name" required>
+    <input type="text" id="address" placeholder="Delivery Address" required>
+    <input type="tel" id="phone" placeholder="Phone Number" required>
+    <textarea id="items" rows="4" placeholder="List your order items..." required></textarea>
+    <button type="submit" class="btn-primary">Place Order</button>
+  </form>
+  <p id="offerMessage" style="margin-top:20px;color:#f7a700;font-weight:600;"></p>
+</section>
+
+<footer>
+  <p>&copy; 2025 Delicious Dine. All rights reserved.</p>
+</footer>
+
+<script>
+let orderCount = localStorage.getItem("orderCount") || 0;
+function placeOrder(e){
+  e.preventDefault();
+  orderCount++;
+  localStorage.setItem("orderCount", orderCount);
+  let message = "Thank you for your order!";
+  if(orderCount >= 3){
+    message += " 🎉 You’ve earned a 10% OFF on your next order!";
+  }
+  document.getElementById("offerMessage").textContent = message;
+}
+</script>
+
+</body>
+</html>
